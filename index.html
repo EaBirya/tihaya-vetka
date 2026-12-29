@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subterranean - Chapter 1: Drain</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0d1117;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease;
+            color: #c9d1d9;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            letter-spacing: 1px;
+        }
+        .spinner {
+            width: 44px;
+            height: 44px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #58a6ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        #loading-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+        }
+        #loading-progress {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #8b949e;
+        }
+
+        /* Кинематографичный экран финала (Fade to Black) */
+        #fadeOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #05080c;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 3.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 9998;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #cad8e2;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            text-align: center;
+        }
+        #fadeOverlay h1 {
+            font-size: 28px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin: 0 0 14px 0;
+            font-weight: 500;
+            color: #ffffff;
+            text-shadow: 0 0 18px rgba(255, 255, 255, 0.2);
+        }
+        #fadeOverlay p {
+            font-size: 13px;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: #627585;
+            margin: 0 0 28px 0;
+        }
+        #fadeOverlay button {
+            background: transparent;
+            border: 1px solid #3d4f61;
+            color: #9cb2c6;
+            padding: 10px 24px;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #fadeOverlay button:hover {
+            border-color: #7da5c9;
+            color: #ffffff;
+            background: rgba(125, 165, 201, 0.1);
+        }
+
+        /* Главное меню */
+        #menu { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: flex-end;
+            padding-right: 9vw; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #cfd9d4;
+            background: radial-gradient(ellipse at 28% 55%, rgba(0,0,0,0) 0%, rgba(3,6,8,.35) 55%, rgba(2,4,6,.85) 100%), linear-gradient(90deg, rgba(0,0,0,0) 35%, rgba(4,8,10,.78) 100%);
+            transition: opacity 1.2s ease; }
+        #menu.hide { opacity: 0; pointer-events: none; }
+        #menu .panel { width: min(430px, 40vw); text-align: left; animation: menuIn 1.6s ease both; }
+        @keyframes menuIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+        #menu .kicker { letter-spacing: 6px; font-size: 12px; color: #7f9a92; text-transform: uppercase; margin-bottom: 10px; }
+        #menu h1 { margin: 0 0 6px; font-size: clamp(38px, 5.2vw, 72px); line-height: 1; letter-spacing: 4px; font-weight: 600; color: #e8efe9;
+            text-shadow: 0 0 22px rgba(255,190,110,.25), 0 0 2px #000; animation: titleFlick 7s infinite; }
+        @keyframes titleFlick { 0%,92%,100% { opacity: 1; } 93% { opacity: .55; } 94% { opacity: 1; } 96% { opacity: .7; } 97% { opacity: 1; } }
+        #menu .sub { font-size: 13px; letter-spacing: 3px; color: #8aa39b; margin-bottom: 38px; text-transform: uppercase; }
+        #menu .btn { display: block; width: 100%; text-align: left; background: transparent; border: 0; border-left: 2px solid #3c4d49;
+            color: #b9c8c2; padding: 14px 20px; margin: 8px 0; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transition: all .25s; }
+        #menu .btn:hover, #menu .btn:focus { outline: 0; border-left-color: #f0b35a; color: #fff; background: linear-gradient(90deg, rgba(240,179,90,.14), rgba(0,0,0,0)); padding-left: 30px; }
+        #menu .row { display: flex; align-items: center; justify-content: space-between; margin: 16px 0; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #9db0a9; }
+        #menu input[type=range] { width: 190px; accent-color: #f0b35a; }
+        #menu .hint { margin-top: 30px; font-size: 11px; letter-spacing: 2px; color: #5c6f69; }
+        #menu-settings { display: none; }
+    </style>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+            "fflate": "https://unpkg.com/fflate@0.8.2/esm/browser.js"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Экран загрузки -->
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <div id="loading-text">Загрузка ресурсов...</div>
+        <div id="loading-progress">0%</div>
+    </div>
+
+    <!-- Главное меню -->
+    <div id="menu">
+        <div class="panel">
+            <div class="kicker">Subterranean · Глава 1</div>
+            <h1>ТИХАЯ ВЕТКА</h1>
+            <div class="sub">«Безымянная» → «Солнечная»</div>
+            <div id="menu-main">
+                <button class="btn" id="btn-start">Начать игру (демо)</button>
+                <button class="btn" id="btn-settings">Настройки</button>
+            </div>
+            <div id="menu-settings">
+                <div class="row">Громкость <input type="range" id="set-master" min="0" max="100"></div>
+                <div class="row">Музыка / фон <input type="range" id="set-music" min="0" max="100"></div>
+                <div class="row">Дистанция камеры <input type="range" id="set-cam" min="6" max="16" step="0.2"></div>
+                <div class="row">Свечение (bloom) <input type="checkbox" id="set-bloom"></div>
+                <button class="btn" id="btn-back">Назад</button>
+            </div>
+            <div class="hint">A / D — бег · W — прыжок · C — присед · Z — ползти · E — действие · F — фонарь</div>
+        </div>
+    </div>
+
+    <div id="ui">
+        <b>«ТИХАЯ ВЕТКА»: «БЕЗЫМЯННАЯ» → «СОЛНЕЧНАЯ»</b><br>
+        A / D — Бег | C / Ctrl — Присед | Z — Лечь / Ползти<br>
+        W / Пробел — Прыжок | F — Коногонка<br>
+        E — Взаимодействие / Взлом | B — Брейкданс<br>
+        − / + или колесо — камера дальше / ближе<br> 
+        <hr style="border: 0; border-top: 1px solid #334455; margin: 8px 0;">
+        Детали для отмычки: <b id="loot-count">0 / 3</b>
+    </div>
+
+    <div id="alert">ТРЕВОГА: ВАС ЗАМЕТИЛИ!</div>
+    <div id="interact-prompt">[ E ] Подобрать</div>
+
+    <div id="victory-screen" style="display: none;"></div>
+
+    <!-- Финальный титр и плавное затемнение -->
+    <div id="fadeOverlay">
+        <h1>Станция «Солнечная»</h1>
+        <p>Контрольный пункт · конец демо</p>
+        <button onclick="location.reload()">Начать сначала</button>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>

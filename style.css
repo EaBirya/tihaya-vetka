@@ -1,0 +1,132 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0b0e14;
+    user-select: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+}
+
+#ui {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #d1d8e0;
+    font-size: 13px;
+    pointer-events: none;
+    line-height: 1.6;
+    background: rgba(15, 20, 28, 0.88);
+    padding: 14px 20px;
+    border-left: 4px solid #ff9933;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+#alert {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: #ff3333;
+    font-weight: bold;
+    font-size: 16px;
+    letter-spacing: 2px;
+    display: none;
+    background: rgba(30, 0, 0, 0.85);
+    padding: 8px 16px;
+    border: 1px solid #ff3333;
+    border-radius: 4px;
+    animation: blink 0.6s infinite alternate;
+}
+
+#interact-prompt {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(12, 18, 24, 0.95);
+    border: 1px solid #ffaa44;
+    color: #ffeedd;
+    padding: 10px 22px;
+    border-radius: 24px;
+    font-size: 14px;
+    display: none;
+    pointer-events: none;
+    box-shadow: 0 0 15px rgba(255, 170, 68, 0.3);
+}
+
+#victory-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(8, 12, 16, 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #d1d8e0;
+    pointer-events: none;
+    transition: opacity 1.8s ease, background 1.8s ease;
+    opacity: 0;
+    z-index: 1000;
+}
+
+.victory-content {
+    max-width: 640px;
+    text-align: center;
+    padding: 24px;
+}
+
+#victory-screen h1 {
+    font-size: 32px;
+    letter-spacing: 6px;
+    margin: 0 0 20px 0;
+    color: #ffeedd;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(255, 170, 68, 0.35);
+}
+
+#victory-screen p.quote {
+    font-size: 18px;
+    font-style: italic;
+    color: #b8c8d8;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    margin: 0 0 10px 0;
+}
+
+#victory-screen span.author {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffaa44;
+    opacity: 0.85;
+    margin-bottom: 32px;
+}
+
+.next-btn {
+    background: rgba(20, 28, 38, 0.9);
+    color: #ffeedd;
+    border: 1px solid #ffaa44;
+    padding: 12px 30px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 15px rgba(255, 170, 68, 0.2);
+}
+
+.next-btn:hover {
+    background: rgba(255, 170, 68, 0.2);
+    border-color: #ffbb66;
+    color: #ffffff;
+    box-shadow: 0 0 22px rgba(255, 170, 68, 0.45);
+}
+
+@keyframes blink {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
